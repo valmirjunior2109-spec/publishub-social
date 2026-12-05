@@ -68,3 +68,12 @@ export async function publishInstagram(post, media) {
   const { permalink } = await call("GET", id, { fields: "permalink" }).catch(() => ({}));
   return { id, url: permalink };
 }
+
+/** Confere o token sem publicar: devolve o @ da conta. */
+export async function verifyInstagram() {
+  const me = await call("GET", "me", { fields: "user_id,username" });
+  if (userId && me.user_id && String(me.user_id) !== String(userId)) {
+    throw new Error(`o token é da conta ${me.user_id} (@${me.username}), mas IG_USER_ID é ${userId}`);
+  }
+  return me.username;
+}

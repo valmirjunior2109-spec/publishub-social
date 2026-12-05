@@ -4,7 +4,7 @@
 //   node src/index.js --dry-run            só mostra o que seria publicado
 //   node src/index.js --post 01 --now      publica agora um post (aprovado), ignorando o horário
 import { config } from "./config.js";
-import { checkInstagram, publishInstagram } from "./instagram.js";
+import { checkInstagram, publishInstagram, verifyInstagram } from "./instagram.js";
 import { loadPosts, loadState, mediaFor, saveState } from "./queue.js";
 import { checkX, publishX } from "./x.js";
 
@@ -17,6 +17,11 @@ const PUBLISHERS = {
   instagram: { check: checkInstagram, publish: publishInstagram, ready: () => config.instagram.userId && config.instagram.token },
   x: { check: (post) => checkX(post), publish: publishX, ready: () => Object.values(config.x).every(Boolean) },
 };
+
+if (dryRun && config.instagram.userId && config.instagram.token) {
+  try { console.log(`✓ Instagram conectado: @${await verifyInstagram()}`); }
+  catch (err) { console.error(`✗ Instagram: ${err.message}`); process.exitCode = 1; }
+}
 
 const state = loadState();
 const t = Date.now();
