@@ -1,0 +1,70 @@
+{
+  "status": "approved",
+  "publishAt": "2026-12-06T12:00:00-05:00",
+  "platforms": [
+    "instagram",
+    "x"
+  ],
+  "strategy": "Consciência do problema. Gancho com a frase que todo dev que usa IA já viu ('Done.'). Objetivo: alcance e comentários de quem se identifica.",
+  "slides": [
+    {
+      "type": "cover",
+      "kicker": "For people who ship with AI",
+      "title": "Your AI agent said *“Done.”*\nYour sign-up page disagrees.",
+      "sub": "Why the tool that wrote the change shouldn't be the one that approves it."
+    },
+    {
+      "type": "text",
+      "title": "You asked for one small change.",
+      "body": [
+        "“Make the pricing button purple.”",
+        "The agent edits 4 files, runs the build and replies: **Done.**"
+      ]
+    },
+    {
+      "type": "text",
+      "title": "It compiled. Lint passed.",
+      "body": [
+        "But one of those 4 files was the shared form component.",
+        "Your sign-up form now sends the request to a route that doesn't exist anymore."
+      ],
+      "note": "Illustrative example."
+    },
+    {
+      "type": "code",
+      "title": "What your user sees",
+      "codeLabel": "browser console · /signup",
+      "code": "[r]POST /api/signup  404[/r]\n[r]Uncaught TypeError:[/r] Cannot read\nproperties of undefined (reading 'id')\n\n[m]// the button spins, then nothing[/m]",
+      "note": "Illustrative example."
+    },
+    {
+      "type": "text",
+      "title": "The agent wasn't lying.",
+      "body": [
+        "It checked what it could see: *the code*.",
+        "Nobody opened the app in a browser and clicked the button."
+      ]
+    },
+    {
+      "type": "text",
+      "title": "The fix isn't a smarter agent.",
+      "body": [
+        "It's a second check that doesn't share the agent's blind spots:",
+        "**a real browser, on your live app, after every change.**"
+      ]
+    },
+    {
+      "type": "cta",
+      "title": "Check your app *before your users do.*",
+      "body": "Free check of your public pages. No sign-up.",
+      "button": "Link in bio",
+      "url": "getpublishub.com/check"
+    }
+  ],
+  "instagram": {
+    "caption": "Every AI coding tool ends a task the same way: “Done.”\n\nMost of the time it's true. The problem is the other times: a change that compiles, passes lint, and quietly breaks a form in a file the agent wasn't supposed to touch.\n\nThe agent checked the code. Nobody checked the app.\n\nThat's the gap I'm building Publishub for. It opens your live app in a real browser, on desktop and phone, and shows what broke, with the evidence, so you can hand it straight back to your agent.\n\n→ Free check of your public pages, no sign-up: link in bio.\n\nHas a “Done.” ever turned into a support email for you? Tell me what broke 👇\n\n#vibecoding #buildinpublic #indiehackers #saasfounder #webdevelopment"
+  },
+  "x": {
+    "text": "Your AI agent said “Done.”\nYour sign-up page disagrees.\n\nThe agent checked the code. Nobody opened the app and clicked the button.\n\nFree real-browser check of your public pages, no sign-up:\nhttps://getpublishub.com/check?utm_source=x&utm_medium=social&utm_campaign=series_dec&utm_content=agent_said_done"
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "status": "approved",
+  "publishAt": "2026-12-12T11:00:00-05:00",
+  "platforms": [
+    "instagram",
+    "x"
+  ],
+  "strategy": "Demonstração do produto (meio do funil). Depois de três posts sobre o problema, mostra exatamente o que acontece ao usar o Check, e o que ele não faz.",
+  "slides": [
+    {
+      "type": "cover",
+      "kicker": "Publishub Check · free",
+      "title": "Paste a URL.\nGet a bug report your *AI agent can fix from.*",
+      "sub": "How it works, in 5 steps."
+    },
+    {
+      "type": "text",
+      "step": "1",
+      "title": "Paste your app's URL.",
+      "body": [
+        "No sign-up. Email optional.",
+        "Public pages only, read-only: it never logs in and never submits a form."
+      ]
+    },
+    {
+      "type": "text",
+      "step": "2",
+      "title": "A real browser opens it.",
+      "body": "On desktop and on a phone-sized screen. It follows your links and records what goes wrong on each page."
+    },
+    {
+      "type": "list",
+      "step": "3",
+      "title": "You get the evidence.",
+      "items": [
+        {
+          "kind": "fail",
+          "text": "JavaScript crashes"
+        },
+        {
+          "kind": "fail",
+          "text": "Failed requests (`4xx`, `5xx`)"
+        },
+        {
+          "kind": "fail",
+          "text": "Broken pages and links"
+        },
+        {
+          "kind": "fail",
+          "text": "Layout that overflows on a phone"
+        },
+        {
+          "kind": "fail",
+          "text": "Slow loads, HTTPS issues, broken link previews"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "step": "4",
+      "title": "Copy the report to your agent.",
+      "body": "Each problem comes with the page and the evidence, ready to paste into Claude Code, Cursor, Codex or Lovable."
+    },
+    {
+      "type": "text",
+      "step": "5",
+      "title": "Check again.",
+      "body": "After the fix, run it again and see what's resolved and what's new."
+    },
+    {
+      "type": "text",
+      "kicker": "Beta · free",
+      "title": "Want it every day?",
+      "body": "Turn on Publishub Monitor from your report: the same check daily, and an email only when something *new* breaks."
+    },
+    {
+      "type": "cta",
+      "title": "Your first check takes *about a minute.*",
+      "body": "Free, no sign-up.",
+      "button": "Link in bio",
+      "url": "getpublishub.com/check"
+    }
+  ],
+  "instagram": {
+    "caption": "What actually happens when you run Publishub Check:\n\n1. Paste your app's URL. No sign-up, email optional.\n2. A real browser opens your public pages, on desktop and phone.\n3. You get the evidence: JavaScript crashes, failed requests, broken pages and links, mobile overflow, slow loads, HTTPS and link previews.\n4. Copy the report into your coding agent.\n5. Fix, then check again and compare.\n\nWhat it doesn't do: it's read-only. It never logs in, never submits forms, never touches your code or your database. Flows behind a login (sign-up, login, checkout) are in development.\n\nWant it daily? Publishub Monitor (beta, free) emails you only when something new breaks.\n\n→ Link in bio.\n\n#vibecoding #nocode #indiehackers #saas #webdevelopment"
+  },
+  "x": {
+    "text": "Publishub Check, in 5 steps:\n\n1. Paste your app's URL (no sign-up)\n2. A real browser opens it, desktop + phone\n3. You get crashes, failed requests, broken links, mobile overflow\n4. Paste the report into your coding agent\n5. Check again and compare\n\nhttps://getpublishub.com/check?utm_source=x&utm_medium=social&utm_campaign=series_dec&utm_content=how_it_works"
+  }
+}

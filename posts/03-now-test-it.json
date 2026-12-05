@@ -1,0 +1,70 @@
+{
+  "status": "approved",
+  "publishAt": "2026-12-10T12:00:00-05:00",
+  "platforms": [
+    "instagram",
+    "x"
+  ],
+  "strategy": "Ponto de vista (o argumento central da marca): a verificação precisa ser independente de quem escreveu o código. Gera debate e posiciona a Publishub como a resposta.",
+  "slides": [
+    {
+      "type": "cover",
+      "kicker": "Unpopular opinion",
+      "title": "“Now test it.”\nis *not* a test.",
+      "sub": "What goes wrong when the same agent writes the code and grades it."
+    },
+    {
+      "type": "text",
+      "title": "It tests what it *thinks* it built.",
+      "body": "Its tests come from the same understanding that produced the code. If it misread the task, the test misreads it too, and passes."
+    },
+    {
+      "type": "text",
+      "title": "It checks the code, not the running app.",
+      "body": "Unit tests stay green with a missing env variable in production, an API route that never deployed, or a CSS change that hides the button."
+    },
+    {
+      "type": "text",
+      "title": "“Done” is the end of a task. Not proof.",
+      "body": [
+        "The final message describes what the agent tried to do.",
+        "Proof is a page that loads, a request that returns `200`, a button that works on a phone."
+      ]
+    },
+    {
+      "type": "list",
+      "title": "What an independent check looks like",
+      "items": [
+        {
+          "kind": "ok",
+          "text": "Runs outside the agent that wrote the change"
+        },
+        {
+          "kind": "ok",
+          "text": "Opens the live URL in a real browser"
+        },
+        {
+          "kind": "ok",
+          "text": "Doesn't read your code to decide what *should* work"
+        },
+        {
+          "kind": "ok",
+          "text": "Shows evidence: the error, the failed request, the page"
+        }
+      ]
+    },
+    {
+      "type": "cta",
+      "title": "Get a second opinion that *doesn't grade its own homework.*",
+      "body": "Publishub Check: free, no sign-up, your public pages in a real browser.",
+      "button": "Link in bio",
+      "url": "getpublishub.com/check"
+    }
+  ],
+  "instagram": {
+    "caption": "“Now write tests and make sure it works.”\n\nA lot of AI coding sessions end with that prompt. The tests pass. The app doesn't always work.\n\nNot because the agent is bad. Because it's grading its own homework: the tests come from the same understanding that produced the code, and they run against the code, not against your live app.\n\nAn independent check has to sit outside the agent: open the real URL in a real browser and show you the evidence.\n\nThat's what Publishub Check does for your public pages, free, no sign-up. → Link in bio.\n\nAgree or disagree? I read every comment.\n\n#vibecoding #aicoding #indiehackers #softwaretesting #buildinpublic"
+  },
+  "x": {
+    "text": "“Now test it.” is not a test.\n\nWhen the same agent writes the code and the tests, the tests inherit its misunderstanding, and they run against the code, not your live app.\n\nThe check has to be independent of whoever wrote the change.\n\nhttps://getpublishub.com/check?utm_source=x&utm_medium=social&utm_campaign=series_dec&utm_content=now_test_it"
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "status": "approved",
+  "publishAt": "2026-12-08T12:00:00-05:00",
+  "platforms": [
+    "instagram",
+    "x"
+  ],
+  "strategy": "Conteúdo salvável (checklist). Salvamentos e compartilhamentos empurram o alcance. O último slide mostra, com honestidade, quais itens o Check já faz sozinho.",
+  "slides": [
+    {
+      "type": "cover",
+      "kicker": "Save this",
+      "title": "7 things to check after every *AI change*, before you deploy",
+      "sub": "Five minutes in a browser. Cheaper than the support email."
+    },
+    {
+      "type": "text",
+      "step": "1",
+      "title": "Open the pages next to the one you changed.",
+      "body": "Agents edit shared components. The bug often lands one page over."
+    },
+    {
+      "type": "text",
+      "step": "2",
+      "title": "Open the browser console.",
+      "body": "A red error on load means some code on that page stopped running. Everything after it may be dead."
+    },
+    {
+      "type": "text",
+      "step": "3",
+      "title": "Watch the Network tab while you click.",
+      "body": "Look for `4xx` and `5xx`. A failed request looks exactly like a button that “does nothing”."
+    },
+    {
+      "type": "text",
+      "step": "4",
+      "title": "Submit every form once.",
+      "body": "Sign-up, login, contact, checkout. Real values, real submit, then check you got what you expected."
+    },
+    {
+      "type": "text",
+      "step": "5",
+      "title": "Shrink the window to phone width.",
+      "body": "Sideways scrolling and buttons pushed off-screen are easy to miss on a big monitor. Most of your visitors won't miss them."
+    },
+    {
+      "type": "text",
+      "step": "6",
+      "title": "Click the links you didn't touch.",
+      "body": "A renamed route leaves `404`s behind: in the menu, the footer, old emails."
+    },
+    {
+      "type": "text",
+      "step": "7",
+      "title": "Paste your URL in a chat.",
+      "body": "If the link preview lost its title or image, your meta tags moved with the refactor."
+    },
+    {
+      "type": "cta",
+      "title": "Or let a real browser do *1, 2, 3, 5, 6 and 7* for you.",
+      "body": [
+        "Publishub Check runs them on your public pages, free.",
+        "Forms behind a login are in development. Until then, I test those by hand."
+      ],
+      "button": "Link in bio",
+      "url": "getpublishub.com/check"
+    }
+  ],
+  "instagram": {
+    "caption": "Save this for your next deploy.\n\nAI coding tools write the change in seconds. Checking it still takes a human with a browser, and that's the part that gets skipped.\n\nThe 7 checks:\n1. Open the pages next to the one you changed\n2. Open the console\n3. Watch the Network tab while you click\n4. Submit every form once\n5. Shrink to phone width\n6. Click the links you didn't touch\n7. Paste your URL in a chat and look at the preview\n\nPublishub Check does 1, 2, 3, 5, 6 and 7 on your public pages in about a minute, free. Number 4 (forms behind a login) is in development; until it ships, Founding Customers get those flows tested by hand.\n\n→ Link in bio.\n\nWhich one do you skip most? Be honest 👇\n\n#vibecoding #webdevelopment #indiehackers #buildinpublic #qa"
+  },
+  "x": {
+    "text": "7 checks after every AI change, before you deploy:\n\n1. Open the pages next to the one you changed\n2. Console\n3. Network tab while you click\n4. Submit every form\n5. Phone width\n6. Links you didn't touch\n7. Link preview\n\nA real browser does 6 of them free:\nhttps://getpublishub.com/check?utm_source=x&utm_medium=social&utm_campaign=series_dec&utm_content=checklist"
+  }
+}

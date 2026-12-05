@@ -1,0 +1,52 @@
+{
+  "status": "approved",
+  "publishAt": "2026-12-18T12:00:00-05:00",
+  "platforms": [
+    "instagram",
+    "x"
+  ],
+  "strategy": "Credibilidade com devs: o motor é open source (MIT). Atrai quem usa Claude Code/Cursor e prefere rodar localmente; gera estrelas no GitHub e confiança na marca.",
+  "slides": [
+    {
+      "type": "cover",
+      "kicker": "Open source · MIT",
+      "title": "Prefer to run it *yourself?*",
+      "sub": "stillworks: the open-source engine behind Publishub."
+    },
+    {
+      "type": "code",
+      "title": "Check any app from your terminal",
+      "codeLabel": "terminal",
+      "code": "[m]$[/m] npx stillworks check http://localhost:3000",
+      "body": "Zero setup. Works on localhost, before you even deploy."
+    },
+    {
+      "type": "code",
+      "title": "Or let your agent run it",
+      "codeLabel": "terminal · once",
+      "code": "[m]$[/m] claude mcp add stillworks -- npx -y stillworks mcp",
+      "body": "As an MCP server, Claude Code, Cursor and other MCP clients can run the check themselves after a change."
+    },
+    {
+      "type": "text",
+      "title": "Why give the engine away?",
+      "body": [
+        "Because the check should be something you can read, run and trust.",
+        "Publishub is the hosted version: no install, daily Monitor, and flows tested for you."
+      ]
+    },
+    {
+      "type": "cta",
+      "title": "Star it, fork it, *break it.*",
+      "body": "github.com/valmirjunior2109-spec/stillworks",
+      "button": "Link in bio",
+      "url": "getpublishub.com"
+    }
+  ],
+  "instagram": {
+    "caption": "The engine behind Publishub is open source.\n\nstillworks is an MIT-licensed CLI and MCP server:\n\n▸ npx stillworks check http://localhost:3000 checks an app from your terminal, zero setup, even before you deploy\n▸ claude mcp add stillworks -- npx -y stillworks mcp lets Claude Code, Cursor and other MCP clients run the check themselves after a change\n\nWhy open source? Because a check you're trusting with your releases should be one you can read and run yourself.\n\nPublishub is the hosted side: nothing to install, a daily Monitor, and flows tested for you.\n\n→ GitHub link in bio. Issues and PRs welcome.\n\n#opensource #claudecode #cursor #mcp #vibecoding"
+  },
+  "x": {
+    "text": "The engine behind Publishub is open source (MIT).\n\nnpx stillworks check http://localhost:3000\n\nOr give it to your agent:\nclaude mcp add stillworks -- npx -y stillworks mcp\n\nhttps://github.com/valmirjunior2109-spec/stillworks"
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "status": "approved",
+  "publishAt": "2026-12-16T12:00:00-05:00",
+  "platforms": [
+    "instagram",
+    "x"
+  ],
+  "strategy": "Conversão (fundo do funil). Oferta concreta e escassa (10 vagas), voz do fundador, honesta sobre o que ainda é manual. Público: quem já tem usuários pagantes.",
+  "slides": [
+    {
+      "type": "cover",
+      "kicker": "10 spots",
+      "title": "I'll test your *sign-up, login and checkout* by hand.",
+      "sub": "Founding Customers, from the founder of Publishub."
+    },
+    {
+      "type": "text",
+      "title": "Why by hand?",
+      "body": [
+        "Automated tests of login flows are still in development.",
+        "Until they ship, I run your critical flows myself. You're covered now, not “at launch”."
+      ]
+    },
+    {
+      "type": "list",
+      "title": "What you get",
+      "items": [
+        {
+          "kind": "ok",
+          "text": "Your first check of sign-up, login and checkout: **free**"
+        },
+        {
+          "kind": "ok",
+          "text": "Each failing step, with the evidence"
+        },
+        {
+          "kind": "ok",
+          "text": "Optional monthly plan: a weekly check by hand"
+        },
+        {
+          "kind": "ok",
+          "text": "The automated product, included at the same price when it launches"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "title": "Who it's for",
+      "body": [
+        "Solo founders and small teams whose app *already has paying users*.",
+        "If a broken checkout costs you money, this is for you."
+      ]
+    },
+    {
+      "type": "text",
+      "title": "Why only 10?",
+      "body": "Because every check is done by me, by hand. When the spots are gone, they're gone."
+    },
+    {
+      "type": "cta",
+      "title": "Apply for one of *10 spots.*",
+      "body": "First check free. Cancel the monthly plan anytime.",
+      "button": "Link in bio",
+      "url": "getpublishub.com/founding",
+      "sign": "I reply personally. — Valmir"
+    }
+  ],
+  "instagram": {
+    "caption": "If your app already has paying users, one broken checkout costs more than any testing tool.\n\nHere's my offer while automated flow testing is still in development: I'll test your sign-up, login and checkout by hand.\n\n• Your first check is free\n• You get each failing step with the evidence\n• Optional monthly plan: a weekly manual check, and the automated product included at the same price when it launches\n• Cancel anytime\n\nThere are 10 spots, because I do every check myself.\n\n→ Apply through the link in bio. I reply personally.\n\n— Valmir, founder of Publishub\n\n#saasfounder #indiehackers #vibecoding #buildinpublic #startup"
+  },
+  "x": {
+    "text": "If your AI-built app already has paying users: I'll test your sign-up, login and checkout by hand.\n\nFirst check free. Optional weekly checks after that. 10 spots, because I do every one myself.\n\nhttps://getpublishub.com/founding?utm_source=x&utm_medium=social&utm_campaign=series_dec&utm_content=founding"
+  }
+}

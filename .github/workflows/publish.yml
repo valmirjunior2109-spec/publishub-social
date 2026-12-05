@@ -1,0 +1,49 @@
+name: Publicar posts agendados
+
+on:
+  schedule:
+    - cron: "5 * * * *"   # de hora em hora (o GitHub pode atrasar alguns minutos)
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Só simular (não publica)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write   # para gravar state/published.json de volta no repositório
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Publicar
+        run: node src/index.js ${{ inputs.dry_run && '--dry-run' || '' }}
+        env:
+          MEDIA_BASE_URL: https://raw.githubusercontent.com/${{ github.repository }}/${{ github.ref_name }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          X_API_KEY: ${{ secrets.X_API_KEY }}
+          X_API_SECRET: ${{ secrets.X_API_SECRET }}
+          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          X_ACCESS_SECRET: ${{ secrets.X_ACCESS_SECRET }}
+      - name: Salvar o que foi publicado
+        if: always()
+        run: |
+          if [ -n "$(git status --porcelain state)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+            git add state
+            git commit -m "chore: registra posts publicados"
+            git push
+          fi

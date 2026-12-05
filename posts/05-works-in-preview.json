@@ -1,0 +1,64 @@
+{
+  "status": "approved",
+  "publishAt": "2026-12-14T12:00:00-05:00",
+  "platforms": [
+    "instagram",
+    "x"
+  ],
+  "strategy": "Educativo técnico e específico (salvável). Cinco bugs reais que só aparecem depois do deploy; todos aparecem num navegador, que é a tese do produto.",
+  "slides": [
+    {
+      "type": "cover",
+      "kicker": "Works on my machine",
+      "title": "It worked in the preview.\n*It broke in production.*",
+      "sub": "5 bugs AI-built apps only hit after deploy."
+    },
+    {
+      "type": "code",
+      "step": "1",
+      "title": "The missing env variable",
+      "codeLabel": ".env.local vs production",
+      "code": "[g]STRIPE_SECRET_KEY=sk_test_…[/g]   [m]# your laptop[/m]\n[r]STRIPE_SECRET_KEY=[/r]             [m]# production[/m]\n\n[m]→ checkout returns 500[/m]",
+      "body": "The agent added it locally. Nobody added it to the host."
+    },
+    {
+      "type": "code",
+      "step": "2",
+      "title": "A hardcoded localhost",
+      "codeLabel": "api.ts",
+      "code": "fetch([y]\"http://localhost:3000/api/plans\"[/y])\n\n[m]→ works on your laptop,\n  nowhere else[/m]"
+    },
+    {
+      "type": "code",
+      "step": "3",
+      "title": "Case-sensitive paths",
+      "codeLabel": "build log",
+      "code": "import Button from [y]\"./components/button\"[/y]\n[m]// the file is Button.tsx[/m]\n\n[r]Module not found[/r] [m]on Linux,\nfine on macOS and Windows[/m]"
+    },
+    {
+      "type": "text",
+      "step": "4",
+      "title": "CORS between your domains",
+      "body": "In the preview, app and API shared one origin. In production `app.com` calls `api.app.com`, and the browser blocks it."
+    },
+    {
+      "type": "text",
+      "step": "5",
+      "title": "Mixed content",
+      "body": "One `http://` script or image on an `https://` page gets blocked by the browser. Quietly."
+    },
+    {
+      "type": "cta",
+      "title": "None of these show up in a code review. *All of them show up in a browser.*",
+      "body": "Publishub Check opens your live app and catches the failed requests and crashes they cause.",
+      "button": "Link in bio",
+      "url": "getpublishub.com/check"
+    }
+  ],
+  "instagram": {
+    "caption": "“It worked in the preview” is the most expensive sentence in AI-built apps.\n\n5 bugs that only exist after deploy:\n\n1. The env variable the agent added locally and nobody added to the host\n2. A hardcoded http://localhost in a fetch\n3. ./components/button vs Button.tsx: fine on your Mac, “module not found” on a Linux server\n4. CORS once the app and the API live on different domains\n5. Mixed content: one http:// asset on an https:// page\n\nNone of them is visible in the diff. All of them are visible in a browser, on the live URL, as a failed request or a crash.\n\nPublishub Check opens your public pages and shows you exactly that, free. → Link in bio.\n\nSave it for your next deploy. Which one got you? 👇\n\n#vibecoding #webdevelopment #javascript #indiehackers #devops"
+  },
+  "x": {
+    "text": "It worked in the preview. It broke in production.\n\n5 bugs AI-built apps hit only after deploy:\n1. Env var only in .env.local\n2. Hardcoded localhost\n3. button vs Button.tsx on Linux\n4. CORS across domains\n5. Mixed content\n\nAll visible in a browser:\nhttps://getpublishub.com/check?utm_source=x&utm_medium=social&utm_campaign=series_dec&utm_content=works_in_preview"
+  }
+}

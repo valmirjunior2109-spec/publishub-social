@@ -1,0 +1,20 @@
+{
+  "name": "social-autopost",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Publica posts agendados no Instagram e no X",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "render": "node src/render.js",
+    "validate": "node src/validate.js",
+    "dry-run": "node src/index.js --dry-run",
+    "publish:due": "node src/index.js",
+    "ig:refresh-token": "node src/refresh-ig-token.js"
+  },
+  "dependencies": {
+    "twitter-api-v2": "^1.31.0"
+  }
+}
