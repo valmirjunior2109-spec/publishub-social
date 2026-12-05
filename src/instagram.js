@@ -75,5 +75,8 @@ export async function verifyInstagram() {
   if (userId && me.user_id && String(me.user_id) !== String(userId)) {
     throw new Error(`o token é da conta ${me.user_id} (@${me.username}), mas IG_USER_ID é ${userId}`);
   }
-  return me.username;
+  // só responde se o token tiver a permissão de publicar (instagram_business_content_publish)
+  const limit = await call("GET", `${userId}/content_publishing_limit`, { fields: "quota_usage,config" });
+  const used = limit.data?.[0]?.quota_usage ?? 0, total = limit.data?.[0]?.config?.quota_total ?? "?";
+  return `${me.username} (pode publicar: ${used}/${total} posts nas últimas 24 h)`;
 }
