@@ -14,8 +14,8 @@ const now = args.includes("--now");
 const only = args.includes("--post") ? args[args.indexOf("--post") + 1] : null;
 
 const PUBLISHERS = {
-  instagram: { check: checkInstagram, publish: publishInstagram },
-  x: { check: (post) => checkX(post), publish: publishX },
+  instagram: { check: checkInstagram, publish: publishInstagram, ready: () => config.instagram.userId && config.instagram.token },
+  x: { check: (post) => checkX(post), publish: publishX, ready: () => Object.values(config.x).every(Boolean) },
 };
 
 const state = loadState();
@@ -49,6 +49,7 @@ for (const post of loadPosts()) {
     const problems = pub.check(post, media);
     if (problems.length) { console.error(`✗ ${post.id} → ${platform}: ${problems.join("; ")}`); failures++; continue; }
 
+    if (!pub.ready()) { console.warn(`! ${post.id} → ${platform}: sem credenciais, pulado`); continue; }
     if (dryRun) { console.log(`→ ${post.id} → ${platform}: seria publicado agora (${media.length} mídia(s))`); continue; }
     try {
       const result = await pub.publish(post, media);
