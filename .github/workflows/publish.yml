@@ -12,6 +12,7 @@ on:
 
 permissions:
   contents: write   # para gravar state/published.json de volta no repositório
+  issues: write     # para avisar por e-mail (issue) quando um post sai ou falha
 
 concurrency:
   group: publish
@@ -28,7 +29,10 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Publicar
-        run: node src/index.js ${{ inputs.dry_run && '--dry-run' || '' }}
+        shell: bash
+        run: |
+          set -o pipefail
+          node src/index.js ${{ inputs.dry_run && '--dry-run' || '' }} 2>&1 | tee publish.log
         env:
           MEDIA_BASE_URL: https://raw.githubusercontent.com/${{ github.repository }}/${{ github.ref_name }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
@@ -38,6 +42,7 @@ jobs:
           X_API_SECRET: ${{ secrets.X_API_SECRET }}
           X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
           X_ACCESS_SECRET: ${{ secrets.X_ACCESS_SECRET }}
+
       - name: Salvar o que foi publicado
         if: always()
         run: |
@@ -48,3 +53,48 @@ jobs:
             git commit -m "chore: registra posts publicados"
             git push
           fi
+
+      # Os avisos viram issues: o GitHub manda e-mail ao dono do repositório, com o computador dele ligado ou não.
+      - name: Avisar posts publicados
+        if: always() && !inputs.dry_run
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -f publish.log ] || exit 0
+          ok=$(grep -E '^✓ .* → ' publish.log || true)
+          [ -n "$ok" ] || exit 0
+          gh label create publicados --color 57D98C --force >/dev/null
+          n=$(gh issue list --label publicados --state open --json number --jq '.[0].number // empty')
+          if [ -z "$n" ]; then
+            url=$(gh issue create --label publicados --title "📸 Posts publicados" \
+              --body "Cada post que a automação publicar aparece aqui como comentário, com o link.")
+            n=${url##*/}
+          fi
+          { echo "Publicado agora:"; echo; echo "$ok" | sed 's/^/- /'; } > comentario.md
+          gh issue comment "$n" --body-file comentario.md
+
+      - name: Avisar falha
+        if: failure() && !inputs.dry_run
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          gh label create falha --color FF6B75 --force >/dev/null
+          # um aviso aberto por vez, para não mandar um e-mail a cada hora
+          if [ -n "$(gh issue list --label falha --state open --json number --jq '.[0].number // empty')" ]; then exit 0; fi
+          erros=$(grep '✗' publish.log 2>/dev/null || echo "Veja o log da execução.")
+          {
+            echo "A automação não conseguiu publicar. Execução: $RUN_URL"
+            echo
+            echo "$erros" | sed 's/^/    /'
+            echo
+            echo "**O que costuma ser:**"
+            echo "- **code 190** ou \"token\": o token do Instagram venceu ou foi revogado. Gere um novo em developers.facebook.com → app PublisHub → Casos de uso → Instagram → Configuração da API com login do Instagram → Gerar token, e troque o segredo IG_ACCESS_TOKEN em Settings → Secrets and variables → Actions."
+            echo "- **limite** ou \"quota\": a conta atingiu o limite de posts do dia; o post sai na próxima hora."
+            echo "- **image** ou \"media\": a imagem não foi encontrada; confira se a pasta media/ está no repositório."
+            echo
+            echo "Feche esta issue depois de resolver, para voltar a receber avisos."
+          } > aviso.md
+          gh issue create --label falha --title "⚠️ Falha ao publicar no Instagram" --body-file aviso.md
