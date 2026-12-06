@@ -1,0 +1,13 @@
+{
+  "status": "approved",
+  "publishAt": "2026-12-07T12:00:00-05:00",
+  "platforms": ["instagram", "x"],
+  "strategy": "Reel de alcance (descoberta por não seguidores). A mesma tese do post 01 contada em 20 s: o agente diz 'Done', o cadastro quebra, o Publishub Check mostra a evidência. Legível sem som.",
+  "media": [{ "type": "video", "path": "media/reels/done.mp4", "thumbOffsetMs": 6300 }],
+  "instagram": {
+    "caption": "“Done.” is the end of the agent's task. Not proof that your app works.\n\nIn this one: a one-line change, 4 files edited, build passed, lint clean. And the sign-up form now posts to a route that no longer exists. (Illustrative example.)\n\nThe agent checked the code. Nobody opened the app.\n\nPublishub Check opens your live app in a real browser, desktop and phone, and gives you the evidence to paste back into your agent.\n\n→ Free, no sign-up: link in bio.\n\n#vibecoding #aicoding #indiehackers #buildinpublic #webdev"
+  },
+  "x": {
+    "text": "Your AI agent said “Done.”\nYour sign-up page disagrees.\n\n20 seconds on why the check has to happen outside the agent:\nhttps://getpublishub.com/check?utm_source=x&utm_medium=social&utm_campaign=series_dec&utm_content=reel_done"
+  }
+}

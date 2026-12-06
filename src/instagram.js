@@ -19,13 +19,13 @@ async function call(method, path, params = {}) {
 }
 
 async function waitUntilReady(containerId) {
-  for (let i = 0; i < 60; i++) {
+  for (let i = 0; i < 120; i++) { // vídeo pode levar alguns minutos para processar
     const { status_code } = await call("GET", containerId, { fields: "status_code" });
     if (status_code === "FINISHED") return;
     if (status_code === "ERROR" || status_code === "EXPIRED") throw new Error(`Instagram: o contêiner ${containerId} terminou com ${status_code}`);
     await new Promise((r) => setTimeout(r, 5000));
   }
-  throw new Error(`Instagram: o contêiner ${containerId} não ficou pronto em 5 minutos`);
+  throw new Error(`Instagram: o contêiner ${containerId} não ficou pronto em 10 minutos`);
 }
 
 function itemParams(item, inCarousel) {
@@ -34,6 +34,10 @@ function itemParams(item, inCarousel) {
     ? { media_type: inCarousel ? "VIDEO" : "REELS", video_url: url }
     : { image_url: url };
   if (inCarousel) p.is_carousel_item = "true";
+  else if (item.type === "video") {
+    p.share_to_feed = "true"; // o Reel também aparece no feed do perfil
+    if (item.thumbOffsetMs != null) p.thumb_offset = String(item.thumbOffsetMs); // o quadro da capa
+  }
   return p;
 }
 

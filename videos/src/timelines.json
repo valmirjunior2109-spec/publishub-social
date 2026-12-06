@@ -1,0 +1,33 @@
+{
+  "done": {
+    "fps": 30,
+    "durationInFrames": 600,
+    "chat": { "user": 8, "typing": 26, "agent": 48 },
+    "browser": { "in": 84, "typeFrom": 100, "typeTo": 128, "cursorTo": 136, "click": 146, "console": 176, "caption": 160 },
+    "statement": { "a": 216, "b": 252 },
+    "check": { "in": 300, "typeFrom": 312, "typeTo": 336, "click": 342, "scanTo": 398, "rows": [404, 420, 436, 452], "copy": 476 },
+    "cta": { "in": 510, "url": 540 },
+    "wipes": [84, 216, 300, 510]
+  },
+  "green": {
+    "fps": 30,
+    "durationInFrames": 510,
+    "checks": [24, 48, 72, 96, 120],
+    "real": 156,
+    "fail": 186,
+    "statement": { "a": 246, "b": 282 },
+    "product": { "in": 336, "rows": [356, 374, 392] },
+    "cta": { "in": 420, "url": 450 },
+    "wipes": [156, 246, 336, 420]
+  },
+  "bugs": {
+    "fps": 30,
+    "durationInFrames": 630,
+    "hook": 0,
+    "bugs": [66, 141, 216, 291, 366],
+    "bugLen": 75,
+    "statement": { "a": 444, "b": 480 },
+    "cta": { "in": 540, "url": 570 },
+    "wipes": [66, 141, 216, 291, 366, 444, 540]
+  }
+}

@@ -32,7 +32,7 @@ const buildDir = join(ROOT, "build");
 mkdirSync(buildDir, { recursive: true });
 
 const filter = process.argv[2];
-const posts = loadPosts().filter((p) => !filter || p.id.startsWith(filter));
+const posts = loadPosts().filter((p) => p.slides?.length && (!filter || p.id.startsWith(filter)));
 
 for (const post of posts) {
   const outDir = join(ROOT, "media", post.id);

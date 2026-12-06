@@ -1,0 +1,13 @@
+{
+  "status": "approved",
+  "publishAt": "2026-12-11T12:00:00-05:00",
+  "platforms": ["instagram", "x"],
+  "strategy": "Reel de identificação: todo dev já viu tudo verde e o produto quebrado. Fecha com o que o Check verifica de fato. Pergunta no fim para puxar comentários.",
+  "media": [{ "type": "video", "path": "media/reels/green.mp4", "thumbOffsetMs": 7300 }],
+  "instagram": {
+    "caption": "Build ✓ Lint ✓ Types ✓ 48/48 tests ✓ Agent: “Done.” ✓\n\nAnd on a real iPhone, the Pay button is off-screen. (Illustrative example.)\n\nGreen checks test the code. Your users test the app. The only question is who finds the bug first.\n\nPublishub opens your live app in a real browser, desktop and phone, and flags JavaScript crashes, failed requests and layouts that break on mobile.\n\n→ Free check, link in bio.\n\nWhat's the worst bug that passed all your checks? 👇\n\n#vibecoding #softwaretesting #indiehackers #saasfounder #webdevelopment"
+  },
+  "x": {
+    "text": "Build ✓ Lint ✓ Types ✓ Tests ✓ Agent: “Done.” ✓\n\nCheckout on iPhone: ✗\n\nGreen checks test the code. Your users test the app.\nhttps://getpublishub.com/check?utm_source=x&utm_medium=social&utm_campaign=series_dec&utm_content=reel_green"
+  }
+}

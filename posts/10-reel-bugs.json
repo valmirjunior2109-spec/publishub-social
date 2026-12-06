@@ -1,0 +1,13 @@
+{
+  "status": "approved",
+  "publishAt": "2026-12-15T12:00:00-05:00",
+  "platforms": ["instagram", "x"],
+  "strategy": "Reel educativo rápido (salvável e compartilhável): 5 bugs reais de produção em 20 s, um a cada 2,5 s, com o código. Reforça que tudo aparece num navegador.",
+  "media": [{ "type": "video", "path": "media/reels/bugs.mp4", "thumbOffsetMs": 1500 }],
+  "instagram": {
+    "caption": "It worked in the preview. It broke in production.\n\n1. The env variable that never left .env.local\n2. A hardcoded http://localhost in a fetch\n3. ./components/button vs Button.tsx on a Linux server\n4. CORS once app and API live on different domains\n5. One http:// script on an https:// page\n\nNone of them shows up in the diff. All of them show up in a browser, as a failed request or a crash.\n\n→ Check your live app for free: link in bio.\n\nSave it for your next deploy, and send it to the friend who ships on Fridays.\n\n#vibecoding #javascript #webdevelopment #indiehackers #devops"
+  },
+  "x": {
+    "text": "It worked in the preview. It broke in production.\n\n5 bugs AI-built apps hit after deploy, in 20 seconds.\n\nAll invisible in the diff. All visible in a browser:\nhttps://getpublishub.com/check?utm_source=x&utm_medium=social&utm_campaign=series_dec&utm_content=reel_bugs"
+  }
+}

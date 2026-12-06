@@ -34,7 +34,8 @@ jobs:
           set -o pipefail
           node src/index.js ${{ inputs.dry_run && '--dry-run' || '' }} 2>&1 | tee publish.log
         env:
-          MEDIA_BASE_URL: https://raw.githubusercontent.com/${{ github.repository }}/${{ github.ref_name }}
+          # jsDelivr serve cada arquivo com o tipo certo (video/mp4, image/png); o commit fixa a versão exata
+          MEDIA_BASE_URL: https://cdn.jsdelivr.net/gh/${{ github.repository }}@${{ github.sha }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           IG_GRAPH_HOST: ${{ vars.IG_GRAPH_HOST || 'graph.instagram.com' }}
