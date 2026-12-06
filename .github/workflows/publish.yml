@@ -2,7 +2,11 @@ name: Publicar posts agendados
 
 on:
   schedule:
-    - cron: "5 * * * *"   # de hora em hora (o GitHub pode atrasar alguns minutos)
+    # O agendador do GitHub atrasa e às vezes pula execuções (em 6/12 pulou 4 horas seguidas). Por isso:
+    # a cada 15 min entre 15h e 21h UTC (12h–18h de Brasília), a faixa dos posts, e de hora em hora no resto do dia.
+    # Publicar é idempotente (state/published.json), então rodar a mais não duplica nada.
+    - cron: "11,26,41,56 15-21 * * *"
+    - cron: "11 0-14,22,23 * * *"
   workflow_dispatch:
     inputs:
       dry_run:
